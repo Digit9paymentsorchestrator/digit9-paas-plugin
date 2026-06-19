@@ -43,7 +43,7 @@ The seven API guidance skills can also load automatically when relevant.
 
 ### Partner marketplace
 
-After Digit9 publishes `Digit9paymentsorchestrator/digit9-codex-marketplace`, partners install it with:
+Partners install the public `Digit9paymentsorchestrator/digit9-codex-marketplace` catalog with:
 
 ```bash
 codex plugin marketplace add Digit9paymentsorchestrator/digit9-codex-marketplace

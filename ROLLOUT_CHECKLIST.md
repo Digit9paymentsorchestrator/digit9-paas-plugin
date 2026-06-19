@@ -28,14 +28,13 @@ plugins/digit9-paas/skills/
 plugins/digit9-paas/mcp/
 ```
 
-Before publishing, create the official `Digit9paymentsorchestrator/digit9-codex-marketplace` repository, then run from the staged catalog:
+The official public catalog is `Digit9paymentsorchestrator/digit9-codex-marketplace`. After refreshing and validating the staged plugin copy, publish catalog updates with:
 
 ```powershell
-git init -b main
+cd D:\Projects\digit9-codex-marketplace
 git add .
-git commit -m "Publish Digit9 PaaS Codex marketplace"
-git remote add origin https://github.com/Digit9paymentsorchestrator/digit9-codex-marketplace.git
-git push -u origin main
+git commit -m "Update Digit9 PaaS Codex marketplace"
+git push
 ```
 
 Partners can then install with:
