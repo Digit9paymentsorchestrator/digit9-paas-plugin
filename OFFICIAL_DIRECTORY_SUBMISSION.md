@@ -37,6 +37,12 @@ Do not represent the Digit9 Git marketplace or workspace sharing as an official 
 
 Provide these items to the plugin maintainer before requesting review:
 
+This repository and its GitHub issues are public. Publish only approved public
+URLs, support contacts, and brand assets there. Keep internal owner details,
+OpenAI representative contact information, reviewer credentials, ticket
+contents, and any non-public intake identifiers in Digit9's approved internal
+system; the public issue may record only that the item was supplied.
+
 ### Legal and publisher identity
 
 - Confirm the legal publisher name to display (`Digit9` or the full registered entity name).
@@ -85,9 +91,12 @@ Also provide the approved public wording for data retention, logging, subprocess
 
 ### OpenAI relationship
 
-- OpenAI account representative name/email, if applicable.
+- OpenAI account representative contact, if applicable; keep it in Digit9's
+  approved internal system rather than this public repository.
 - Otherwise, an OpenAI Support ticket requesting the current **Codex Plugin Directory / Curated by OpenAI submission process**.
-- Record the ticket or intake identifier here once issued.
+- Record the ticket or intake identifier internally once issued. In the public
+  tracking issue, mark the intake as received without posting non-public ticket
+  details.
 
 ## Request to send to OpenAI
 
