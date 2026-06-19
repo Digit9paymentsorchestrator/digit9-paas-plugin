@@ -1,0 +1,12 @@
+interface:
+  display_name: "Check Digit9 Authentication"
+  short_description: "Verify Digit9 sandbox credentials safely"
+  default_prompt: "Use $d9-auth-check to verify my Digit9 sandbox credentials."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "digit9-sandbox"
+      description: "Digit9 PaaS sandbox tools"
+      transport: "stdio"
+policy:
+  allow_implicit_invocation: false

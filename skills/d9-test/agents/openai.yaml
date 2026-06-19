@@ -1,0 +1,12 @@
+interface:
+  display_name: "Test Digit9 Sandbox Flow"
+  short_description: "Run the Digit9 sandbox happy path"
+  default_prompt: "Use $d9-test to run the Digit9 sandbox happy path."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "digit9-sandbox"
+      description: "Digit9 PaaS sandbox tools"
+      transport: "stdio"
+policy:
+  allow_implicit_invocation: false

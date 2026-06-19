@@ -1,0 +1,4 @@
+interface:
+  display_name: "Digit9 Transactions"
+  short_description: "Create valid cross-border transactions"
+  default_prompt: "Use $d9-transaction to create a valid Digit9 transaction."

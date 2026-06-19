@@ -1,0 +1,55 @@
+# {{PROJECT_NAME}} — Digit9 PaaS Integration
+
+This project integrates with the **Digit9 PaaS** cross-border remittance API.
+
+## Stack
+
+- Language: **{{LANGUAGE}}**
+- Service type: **{{SERVICE_TYPE}}** (C2C or B2B)
+- Default corridor: **{{DEFAULT_CORRIDOR}}**
+
+## Digit9 skills
+
+Use the installed `digit9-paas` plugin and read the relevant skill before changing integration code:
+
+- `d9-auth` — OAuth tokens and the four required context headers
+- `d9-onboard` — hosted onboarding, KYC, and WebView messaging
+- `d9-master-data` — corridors, banks, branches, and account types
+- `d9-quote` — quotes, rates, fees, and the 10-minute TTL
+- `d9-transaction` — canonical createTransaction shapes and field errors
+- `d9-status` — confirm, enquire, cancel, polling, and reconciliation
+- `d9-webhooks` — raw-body HMAC verification, idempotency, and retries
+
+Use `$d9-auth-check`, `$d9-test`, and `$d9-validate` explicitly for their stateful workflows.
+
+## Project conventions
+
+- Route every Digit9 API call through one `D9Client`; never call Axios or WebClient directly from business services.
+- Inject `sender`, `channel`, `company`, and `branch` once in `D9Client`, never per call.
+- Cache access tokens and refresh at least 30 seconds before expiry.
+- Use `sender.agent_customer_number` as the partner idempotency key when creating a transaction.
+- Persist Digit9's 16-character `transaction_ref_number` for confirm, enquire, cancel, and reconciliation.
+- Verify webhook HMAC over the raw request bytes before any state change.
+- Normalize Digit9 `details` objects and `errors` arrays into actionable error messages.
+
+## Sandbox
+
+- Base URL: `https://drap-sandbox.digitnine.com`
+- Token endpoint: `/auth/realms/cdp/protocol/openid-connect/token`
+- Credentials come from environment variables; never commit them.
+- The installed plugin provides the `digit9-sandbox` MCP server. Do not add a secret-bearing project `.mcp.json`.
+
+## Non-negotiable behavior
+
+1. Quotes expire after 10 minutes. On `40004 NOT_FOUND`, obtain a new quote, show the changed rate and fees, and require confirmation before creating a transaction.
+2. `account_type_code` is mandatory for supported non-PK BANK corridors; PK BANK uses `iso_code` plus `iban`.
+3. Do not send `agent_transaction_ref_number` in the canonical create body.
+4. Return 401 on webhook signature failure; never acknowledge invalid signatures with 200.
+5. Treat webhooks as an accelerator, not the source of truth. Reconcile non-terminal transactions with `enquire-transaction`.
+
+## Verification
+
+- `npm test` or `mvn test` — local project tests
+- `$d9-auth-check` — sandbox authentication and context-header check
+- `$d9-test` — live sandbox happy path; creates and confirms a sandbox transaction
+- `$d9-validate` — review integration code against Digit9 anti-patterns

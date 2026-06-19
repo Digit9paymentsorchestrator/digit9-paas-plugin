@@ -1,0 +1,39 @@
+{
+  "name": "digit9-paas",
+  "version": "0.1.4",
+  "description": "Digit9 Payments-as-a-Service integration guidance, starter projects, and sandbox tools for cross-border remittance partners.",
+  "author": {
+    "name": "Digit9",
+    "url": "https://developer.digitnine.com"
+  },
+  "homepage": "https://developer.digitnine.com",
+  "repository": "https://github.com/Digit9paymentsorchestrator/digit9-paas-plugin.git",
+  "license": "Proprietary",
+  "keywords": [
+    "digit9",
+    "paas",
+    "payments",
+    "remittance",
+    "cross-border"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Digit9 PaaS",
+    "shortDescription": "Build Digit9 cross-border remittance integrations",
+    "longDescription": "Integrate Digit9 Payments-as-a-Service with canonical API guidance, Java and Node.js starter projects, sandbox tools, validation workflows, and end-to-end transaction testing.",
+    "developerName": "Digit9",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://developer.digitnine.com",
+    "defaultPrompt": [
+      "Scaffold a Digit9 PaaS integration.",
+      "Validate my Digit9 integration.",
+      "Run the Digit9 sandbox happy path."
+    ]
+  }
+}

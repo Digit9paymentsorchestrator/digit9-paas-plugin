@@ -1,0 +1,4 @@
+interface:
+  display_name: "Digit9 Master Data"
+  short_description: "Query corridors, banks, and branches"
+  default_prompt: "Use $d9-master-data to query Digit9 reference data."

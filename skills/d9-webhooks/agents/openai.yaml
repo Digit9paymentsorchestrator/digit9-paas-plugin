@@ -1,0 +1,4 @@
+interface:
+  display_name: "Digit9 Webhooks"
+  short_description: "Verify and process Digit9 webhooks"
+  default_prompt: "Use $d9-webhooks to implement a secure Digit9 webhook receiver."

@@ -1,6 +1,6 @@
 ---
 name: d9-master-data
-description: Look up Digit9 PaaS master/reference data — supported corridors, banks, branches, account types. Triggers on master data, banks list, branches list, service corridor, country/currency validation, ISO codes, IBAN, account_type_code lookup, "what banks does Digit9 support in <country>", or any pre-quote validation work. Cache lookups locally; do not call these on every transaction.
+description: Look up Digit9 PaaS master/reference data — supported corridors, banks, branches, account types. Triggers on master data, banks list, branches list, service corridor, country/currency validation, ISO codes, IBAN, account_type_code lookup, questions about which banks Digit9 supports in a country, or any pre-quote validation work. Cache lookups locally; do not call these on every transaction.
 ---
 
 # Digit9 PaaS — Master Data

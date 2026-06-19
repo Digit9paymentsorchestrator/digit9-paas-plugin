@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}}
 
-Digit9 PaaS integration scaffolded by the `digit9-paas` Claude Code plugin.
+Digit9 PaaS integration scaffolded by the `digit9-paas` plugin for Codex or Claude Code.
 
 - **Service type:** {{SERVICE_TYPE}}
 - **Default corridor:** {{DEFAULT_CORRIDOR}}
@@ -16,12 +16,13 @@ Digit9 PaaS integration scaffolded by the `digit9-paas` Claude Code plugin.
 3. Verify auth works:
    ```bash
    npm run dev
-   # In Claude:
-   /digit9-paas:d9-auth-check
+   # In Codex: $d9-auth-check
+   # In Claude Code: /digit9-paas:d9-auth-check
    ```
 4. Run the end-to-end happy path:
    ```bash
-   /digit9-paas:d9-test
+   # Codex: $d9-test
+   # Claude Code: /digit9-paas:d9-test
    ```
 
 ## Layout
@@ -53,6 +54,6 @@ npm test            # Run integration tests (requires .env to be filled)
 npm run typecheck   # TS check, no emit
 ```
 
-## Working with Claude
+## Working with your coding agent
 
-Read `CLAUDE.md` at the project root — it tells Claude which plugin skill to load for which task. When in doubt, just ask Claude to do the thing; the right pattern will be applied.
+Codex reads `AGENTS.md`; Claude Code reads `CLAUDE.md`. Each file tells the agent which Digit9 skill to use and records the selected service type and corridor.

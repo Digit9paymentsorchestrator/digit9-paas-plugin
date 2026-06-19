@@ -36,20 +36,20 @@ When working on this project, you are integrating with Digit9's PaaS API. Read t
 
 ## Common gotchas (don't relearn these)
 
-1. **Quote expires in 10 minutes.** If you call `createTransaction` with a stale `quote_id` you get `40004 NOT_FOUND`. The client auto-detects expiry and re-quotes; do not paper over this with retries.
+1. **Quote expires in 10 minutes.** If you call `createTransaction` with a stale `quote_id` you get `40004 NOT_FOUND`. Do not silently retry. Obtain a new quote, surface the changed rate/fees, and require confirmation before creating the transaction.
 2. **`account_type_code` is mandatory for non-PK BANK transfers.** Skipping it returns `806500 UNPROCESSABLE_ENTITY`. The DTO validates this.
-3. **`agent_transaction_ref_number` is your idempotency key on createTransaction**, not a system identifier. The system-generated `transaction_ref_number` (16 chars) is the canonical ID for everything afterward.
+3. **`sender.agent_customer_number` is the partner idempotency key on createTransaction.** Do not send `agent_transaction_ref_number` in the canonical create body. The system-generated `transaction_ref_number` (16 chars) is the canonical ID for everything afterward.
 4. **Webhooks are signed.** Always verify `X-Signature` HMAC-SHA256 over the raw body before any state change. Reject by returning 401, not 200.
 5. **Don't trust webhooks alone.** Run a nightly reconciliation that calls `enquire-transaction` for any transaction not in a terminal state. Webhooks only retry 3 times.
 
 ## Tests
 
 - `npm test` / `mvn test` — unit tests with mocked sandbox
-- `/d9:test` — runs the canonical happy path against the live sandbox
-- `/d9:validate` — checks integration code against Digit9 patterns (run before PR)
+- `/digit9-paas:d9-test` — runs the canonical happy path against the live sandbox
+- `/digit9-paas:d9-validate` — checks integration code against Digit9 patterns (run before PR)
 
 ## Useful commands inside Claude
 
-- `/d9:auth-check` — verify credentials and connectivity
-- `/d9:test` — full happy-path smoke test against sandbox
-- `/d9:validate` — review integration code for anti-patterns
+- `/digit9-paas:d9-auth-check` — verify credentials and connectivity
+- `/digit9-paas:d9-test` — full happy-path smoke test against sandbox
+- `/digit9-paas:d9-validate` — review integration code for anti-patterns

@@ -4,6 +4,50 @@ A step-by-step from "files in a folder" to "first pilot partner using it." Tick 
 
 Each phase has a goal, the steps, exact commands where useful, success criteria, and a fallback if it doesn't work.
 
+## Codex release track
+
+The repository supports both Codex and Claude Code. Codex uses `.codex-plugin/plugin.json`, `.mcp.json`, and the skills under `skills/`; Claude continues to use the root `plugin.json`, `.claude-plugin/marketplace.json`, and `commands/`.
+
+### Local personal validation
+
+- [ ] Confirm `C:\Users\sHANE\plugins\digit9-paas` links to this repository.
+- [ ] Confirm `C:\Users\sHANE\.agents\plugins\marketplace.json` lists `digit9-paas` as `AVAILABLE` with `ON_INSTALL` authentication.
+- [ ] Restart Codex, open **Plugins → Personal**, install **Digit9 PaaS**, and start a new thread.
+- [ ] Export the required `D9_*` variables before launching Codex.
+- [ ] Run `$d9-auth-check`; run `$d9-test` only when creating a sandbox transaction is intended.
+
+### Partner catalog preparation
+
+The local release catalog is staged at `D:\Projects\digit9-codex-marketplace`. It must contain:
+
+```text
+.agents/plugins/marketplace.json
+plugins/digit9-paas/.codex-plugin/plugin.json
+plugins/digit9-paas/.mcp.json
+plugins/digit9-paas/skills/
+plugins/digit9-paas/mcp/
+```
+
+Before publishing, create the official `Digit9paymentsorchestrator/digit9-codex-marketplace` repository, then run from the staged catalog:
+
+```powershell
+git init -b main
+git add .
+git commit -m "Publish Digit9 PaaS Codex marketplace"
+git remote add origin https://github.com/Digit9paymentsorchestrator/digit9-codex-marketplace.git
+git push -u origin main
+```
+
+Partners can then install with:
+
+```bash
+codex plugin marketplace add Digit9paymentsorchestrator/digit9-codex-marketplace
+```
+
+Then open `/plugins` in Codex, choose the Digit9 marketplace, and install **Digit9 PaaS**. The current local CLI exposes installation through the interactive plugin directory rather than a `codex plugin add` subcommand.
+
+Do not publish `.git/`, `.claude/`, `node_modules/`, `.env`, credentials, or local cache files in the catalog snapshot.
+
 ---
 
 ## Phase 1 — Get the plugin into a private Git repo

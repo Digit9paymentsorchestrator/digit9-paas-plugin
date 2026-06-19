@@ -1,0 +1,4 @@
+interface:
+  display_name: "Digit9 Quotes"
+  short_description: "Create and validate remittance quotes"
+  default_prompt: "Use $d9-quote to create a valid Digit9 remittance quote."

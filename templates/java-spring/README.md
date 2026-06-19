@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}}
 
-Digit9 PaaS integration scaffolded by the `digit9-paas` Claude Code plugin.
+Digit9 PaaS integration scaffolded by the `digit9-paas` plugin for Codex or Claude Code.
 
 - **Service type:** {{SERVICE_TYPE}}
 - **Default corridor:** {{DEFAULT_CORRIDOR}}
@@ -17,10 +17,10 @@ Digit9 PaaS integration scaffolded by the `digit9-paas` Claude Code plugin.
    ```bash
    mvn spring-boot:run
    ```
-4. From a Claude Code session in the same folder:
+4. From a coding-agent session in the same folder:
    ```
-   /digit9-paas:d9-auth-check
-   /digit9-paas:d9-test
+   Codex:      $d9-auth-check, then $d9-test
+   Claude Code: /digit9-paas:d9-auth-check, then /digit9-paas:d9-test
    ```
 
 ## Layout

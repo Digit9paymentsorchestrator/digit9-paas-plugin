@@ -1,8 +1,8 @@
 # Digit9 Sandbox MCP Server
 
-Internal MCP server bundled with the `digit9-paas` plugin. Spawned by Claude Code on demand. Exposes the Digit9 PaaS sandbox API as a set of Claude tools (`d9_get_token`, `d9_quote`, `d9_create_txn`, etc.) so Claude can verify partner integrations against a real sandbox while coding.
+Internal MCP server bundled with the `digit9-paas` plugin. Spawned by Codex or Claude Code on demand. It exposes typed Digit9 PaaS sandbox tools (`d9_get_token`, `d9_quote`, `d9_create_txn`, and others) so the coding agent can verify partner integrations against the real sandbox.
 
-Partners do not run this directly — the plugin runs it via `node dist/index.js` based on the `mcpServers` block in `plugin.json`.
+Partners do not run this directly. Codex loads it from `.mcp.json`; Claude Code loads it from the root `plugin.json`.
 
 ## Build
 
@@ -15,7 +15,7 @@ The plugin distribution should ship `dist/` pre-built so partners don't need to 
 
 ## Configuration
 
-All configuration is environment-driven (see `plugin.json`):
+All configuration is environment-driven (see `.mcp.json` and `plugin.json`):
 
 ```
 D9_BASE_URL              required, e.g. https://drap-sandbox.digitnine.com

@@ -43,11 +43,11 @@ For each finding, classify as BLOCKER / WARNING / SUGGESTION.
 
 ### From `d9-transaction`
 
-- [ ] BLOCKER — `agent_transaction_ref_number` generated *inside* the API call (not before)
+- [ ] BLOCKER — `agent_transaction_ref_number` sent in the canonical create body; use `sender.agent_customer_number` as the partner idempotency key
 - [ ] BLOCKER — Missing `account_type_code` for non-PK BANK transfers
 - [ ] BLOCKER — IBAN missing for PK BANK transfers
 - [ ] BLOCKER — Mixing C2C and B2B sender fields
-- [ ] WARNING — Storing only one of `transaction_ref_number` / `agent_transaction_ref_number`
+- [ ] WARNING — Not storing the system `transaction_ref_number` alongside the partner's `agent_customer_number`
 - [ ] SUGGESTION — No structured error parsing of 806500 `errors[]` body
 
 ### From `d9-status`

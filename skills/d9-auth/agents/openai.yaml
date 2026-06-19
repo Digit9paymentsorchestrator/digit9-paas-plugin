@@ -1,0 +1,4 @@
+interface:
+  display_name: "Digit9 Authentication"
+  short_description: "Handle Digit9 OAuth and required headers"
+  default_prompt: "Use $d9-auth to implement Digit9 authentication safely."

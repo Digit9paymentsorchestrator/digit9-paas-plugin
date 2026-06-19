@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "digit9-sandbox": {
+      "command": "node",
+      "args": [
+        "./mcp/digit9-sandbox-server/dist/index.js"
+      ],
+      "cwd": ".",
+      "env": {
+        "D9_BASE_URL": "https://drap-sandbox.digitnine.com",
+        "D9_CHANNEL": "Direct"
+      },
+      "env_vars": [
+        "D9_CLIENT_ID",
+        "D9_CLIENT_SECRET",
+        "D9_USERNAME",
+        "D9_PASSWORD",
+        "D9_SENDER",
+        "D9_COMPANY",
+        "D9_BRANCH",
+        "D9_WEBHOOK_SECRET"
+      ]
+    }
+  }
+}

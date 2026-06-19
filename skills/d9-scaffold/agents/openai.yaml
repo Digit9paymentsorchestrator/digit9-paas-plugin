@@ -1,0 +1,12 @@
+interface:
+  display_name: "Scaffold Digit9 Integration"
+  short_description: "Create a production-ready Digit9 starter"
+  default_prompt: "Use $d9-scaffold to scaffold a Digit9 PaaS partner integration."
+dependencies:
+  tools:
+    - type: "mcp"
+      value: "digit9-sandbox"
+      description: "Digit9 PaaS sandbox tools"
+      transport: "stdio"
+policy:
+  allow_implicit_invocation: false

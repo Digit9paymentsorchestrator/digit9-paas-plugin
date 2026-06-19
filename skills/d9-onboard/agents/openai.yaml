@@ -1,0 +1,4 @@
+interface:
+  display_name: "Digit9 Customer Onboarding"
+  short_description: "Integrate hosted Digit9 KYC onboarding"
+  default_prompt: "Use $d9-onboard to integrate Digit9 customer onboarding."

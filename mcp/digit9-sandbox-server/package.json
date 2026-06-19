@@ -1,7 +1,7 @@
 {
   "name": "digit9-sandbox-mcp-server",
   "version": "0.1.0",
-  "description": "MCP server exposing Digit9 PaaS sandbox endpoints as Claude tools.",
+  "description": "MCP server exposing Digit9 PaaS sandbox endpoints as coding-agent tools.",
   "type": "module",
   "main": "dist/index.js",
   "scripts": {

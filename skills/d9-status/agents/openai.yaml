@@ -1,0 +1,4 @@
+interface:
+  display_name: "Digit9 Transaction Status"
+  short_description: "Confirm and track Digit9 transactions"
+  default_prompt: "Use $d9-status to confirm and track a Digit9 transaction."

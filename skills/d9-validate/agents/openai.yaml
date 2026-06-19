@@ -1,0 +1,6 @@
+interface:
+  display_name: "Validate Digit9 Integration"
+  short_description: "Review integration code for Digit9 risks"
+  default_prompt: "Use $d9-validate to review my Digit9 integration."
+policy:
+  allow_implicit_invocation: false
