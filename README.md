@@ -70,3 +70,4 @@ The v0.1 plugin covers OAuth2 authentication, hosted KYC onboarding, corridors a
 - API documentation: <https://developer.digitnine.com>
 - Sandbox access: contact your Digit9 integration manager
 - Plugin issues: use the official Digit9 plugin repository once published
+- Official directory readiness: see [OFFICIAL_DIRECTORY_SUBMISSION.md](OFFICIAL_DIRECTORY_SUBMISSION.md)
